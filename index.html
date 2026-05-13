@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeanProof-Agent Demo</title>
+  <style>
+    :root {
+      --bg: #f7f7f4;
+      --card: #ffffff;
+      --text: #1f2933;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --success: #059669;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --code-bg: #111827;
+      --code-text: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    .hero {
+      padding: 56px 40px;
+      background: linear-gradient(135deg, #ffffff 0%, #eef4ff 100%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.06);
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: 44px;
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 26px;
+      letter-spacing: -0.02em;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+
+    p {
+      margin: 0 0 14px;
+      color: var(--muted);
+    }
+
+    .hero p {
+      max-width: 860px;
+      font-size: 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+    }
+
+    .workflow {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .step {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 12px;
+      text-align: center;
+      min-height: 112px;
+    }
+
+    .step-number {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .step-title {
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .step-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .demo {
+      margin-top: 28px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 15px;
+      line-height: 1.5;
+      resize: vertical;
+      outline: none;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+
+    .button-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 13px 20px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      box-shadow: 0 10px 20px rgba(37, 99, 235, 0.18);
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px rgba(37, 99, 235, 0.22);
+    }
+
+    .secondary {
+      background: #111827;
+      box-shadow: none;
+    }
+
+    .status {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .log-box {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      min-height: 120px;
+      margin-top: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 14px;
+    }
+
+    .log-line {
+      padding: 6px 0;
+      border-bottom: 1px dashed #e5e7eb;
+    }
+
+    .log-line:last-child {
+      border-bottom: none;
+    }
+
+    .success {
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .danger {
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    .warning {
+      color: var(--warning);
+      font-weight: 700;
+    }
+
+    pre {
+      margin: 0;
+      padding: 20px;
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 16px;
+      overflow-x: auto;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      overflow: hidden;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      font-size: 14px;
+    }
+
+    th {
+      background: #f9fafb;
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .feature {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .feature strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .feature span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      h1 {
+        font-size: 34px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .workflow {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .features {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero {
+        padding: 36px 24px;
+      }
+
+      .workflow {
+        grid-template-columns: 1fr;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <section class="hero">
+      <div class="badge">Compiler-Guided AI Agent Demo</div>
+      <h1>LeanProof-Agent</h1>
+      <p>
+        LeanProof-Agent is an AI-driven system for natural-language-to-Lean autoformalization.
+        It converts informal mathematical statements and proofs into Lean 4 code, verifies the result
+        with the Lean compiler, and automatically repairs failed proofs using compiler feedback.
+      </p>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Pain Point</h2>
+        <p>
+          Large language models can generate Lean 4 code, but the generated proofs often fail to compile.
+          Manually debugging Lean errors such as type mismatch, unknown identifiers, and unsolved goals
+          is time-consuming and requires formalization expertise.
+        </p>
+        <p>
+          LeanProof-Agent addresses this problem by turning proof generation into a closed-loop workflow:
+          generate, verify, receive compiler feedback, repair, and verify again.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>Core Idea</h2>
+        <p>
+          Instead of treating autoformalization as one-shot text generation, LeanProof-Agent uses the
+          Lean compiler as a verifier inside the agent loop. The compiler provides precise feedback,
+          and the AI agent uses that feedback to improve the generated proof.
+        </p>
+        <p>
+          This makes the system more reliable, measurable, and suitable for formal proof construction.
+        </p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Agent Workflow</h2>
+      <div class="workflow">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-title">Input</div>
+          <div class="step-desc">Informal statement and proof</div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-title">LLM Generation</div>
+          <div class="step-desc">Generate Lean 4 code</div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-title">Compilation</div>
+          <div class="step-desc">Run Lean compiler</div>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <div class="step-title">Feedback</div>
+          <div class="step-desc">Parse compiler errors</div>
+        </div>
+        <div class="step">
+          <div class="step-number">5</div>
+          <div class="step-title">Repair</div>
+          <div class="step-desc">Fix proof automatically</div>
+        </div>
+        <div class="step">
+          <div class="step-number">6</div>
+          <div class="step-title">Verified</div>
+          <div class="step-desc">Return compilable proof</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card demo">
+      <h2>Interactive Demo</h2>
+      <p>
+        This front-end demo simulates the LeanProof-Agent workflow. In a full implementation, the backend
+        calls an LLM and runs <code>lake env lean</code> to verify the generated Lean file.
+      </p>
+
+      <div class="grid">
+        <div>
+          <label for="statement">Informal Statement</label>
+          <textarea id="statement">Let f(x) = c x^3 - 9x + 3. Given f(2) = 9, prove that c = 3.</textarea>
+        </div>
+
+        <div>
+          <label for="proof">Informal Proof</label>
+          <textarea id="proof">Substitute x = 2 into the polynomial. Then 8c - 18 + 3 = 9, so 8c - 15 = 9. Therefore 8c = 24 and c = 3.</textarea>
+        </div>
+      </div>
+
+      <div class="button-row">
+        <button onclick="runDemo()">Run LeanProof-Agent</button>
+        <button class="secondary" onclick="resetDemo()">Reset</button>
+        <span class="status" id="status">Ready to run demo.</span>
+      </div>
+
+      <div class="log-box" id="logBox">
+        <div class="log-line">Agent log will appear here.</div>
+      </div>
+    </section>
+
+    <section class="grid hidden" id="results">
+      <div class="card">
+        <h2>Generated Lean 4 Code</h2>
+        <pre id="leanCode"></pre>
+      </div>
+
+      <div class="card">
+        <h2>Evaluation Metrics</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>Value</th>
+              <th>Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Pass@1</td>
+              <td class="danger">No</td>
+              <td>Initial generation failed to compile</td>
+            </tr>
+            <tr>
+              <td>Pass@3</td>
+              <td class="success">Yes</td>
+              <td>Proof compiled within 3 repair rounds</td>
+            </tr>
+            <tr>
+              <td>Repair Rounds</td>
+              <td>1</td>
+              <td>Number of automatic repair attempts</td>
+            </tr>
+            <tr>
+              <td>Token Cost</td>
+              <td>2.8K</td>
+              <td>Estimated total tokens for generation and repair</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card demo hidden" id="features">
+      <h2>Project Highlights</h2>
+      <div class="features">
+        <div class="feature">
+          <strong>Compiler-Guided Loop</strong>
+          <span>Uses Lean compiler feedback to improve generated proofs.</span>
+        </div>
+        <div class="feature">
+          <strong>Automatic Repair</strong>
+          <span>Fixes syntax errors, tactic failures, and unsolved goals.</span>
+        </div>
+        <div class="feature">
+          <strong>Formal Verification</strong>
+          <span>Outputs are checked by Lean 4 rather than judged only by text similarity.</span>
+        </div>
+        <div class="feature">
+          <strong>Token-Aware Evaluation</strong>
+          <span>Tracks Pass@K, repair rounds, failure types, and token usage.</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      LeanProof-Agent · Natural-Language-to-Lean Autoformalization Demo
+    </footer>
+  </div>
+
+  <script>
+    const leanCode = `import Mathlib
+import Aesop
+
+theorem mathd_algebra_148 (c : ℝ)
+    (h : c * 2^3 - 9 * 2 + 3 = 9) : c = 3 := by
+  norm_num at h ⊢
+  linarith`;
+
+    const logs = [
+      { text: "[Round 0] Reading informal statement and proof...", cls: "" },
+      { text: "[Round 0] Generating Lean 4 formalization with LLM...", cls: "" },
+      { text: "[Round 0] Running Lean compiler: lake env lean Generated.lean", cls: "" },
+      { text: "[Round 0] Compilation failed: unsolved goals / arithmetic simplification issue.", cls: "danger" },
+      { text: "[Round 1] Feeding compiler error back to the repair agent...", cls: "warning" },
+      { text: "[Round 1] Repairing Lean proof with norm_num and linarith...", cls: "" },
+      { text: "[Round 1] Running Lean compiler again...", cls: "" },
+      { text: "[Round 1] Compilation success. Verified Lean proof generated.", cls: "success" }
+    ];
+
+    function runDemo() {
+      const logBox = document.getElementById("logBox");
+      const status = document.getElementById("status");
+      const results = document.getElementById("results");
+      const features = document.getElementById("features");
+      const codeBlock = document.getElementById("leanCode");
+
+      logBox.innerHTML = "";
+      status.textContent = "Agent is running...";
+      results.classList.add("hidden");
+      features.classList.add("hidden");
+      codeBlock.textContent = "";
+
+      let i = 0;
+
+      const interval = setInterval(() => {
+        if (i < logs.length) {
+          const line = document.createElement("div");
+          line.className = "log-line " + logs[i].cls;
+          line.textContent = logs[i].text;
+          logBox.appendChild(line);
+          i++;
+        } else {
+          clearInterval(interval);
+          status.textContent = "Demo completed. Lean proof verified.";
+          codeBlock.textContent = leanCode;
+          results.classList.remove("hidden");
+          features.classList.remove("hidden");
+        }
+      }, 650);
+    }
+
+    function resetDemo() {
+      document.getElementById("logBox").innerHTML =
+        '<div class="log-line">Agent log will appear here.</div>';
+      document.getElementById("status").textContent = "Ready to run demo.";
+      document.getElementById("results").classList.add("hidden");
+      document.getElementById("features").classList.add("hidden");
+      document.getElementById("leanCode").textContent = "";
+    }
+  </script>
+</body>
+</html>
